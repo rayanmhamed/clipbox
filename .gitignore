@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+coverage/
+playwright-report/
+test-results/
+apps/desktop/src-tauri/target/
+apps/mobile/.expo/
+*.log

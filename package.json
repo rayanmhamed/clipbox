@@ -1,0 +1,13 @@
+{
+  "name": "clipbox",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @clipbox/api dev",
+    "dev:web": "pnpm --filter @clipbox/web dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @clipbox/api test",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  }
+}

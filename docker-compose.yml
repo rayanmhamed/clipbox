@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: clipbox-db-dev
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: clipbox
+      POSTGRES_PASSWORD: clipbox_dev_pass
+      POSTGRES_DB: clipbox_dev
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - clipbox_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clipbox -d clipbox_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db_test:
+    image: postgres:16-alpine
+    container_name: clipbox-db-test
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: clipbox
+      POSTGRES_PASSWORD: clipbox_test_pass
+      POSTGRES_DB: clipbox_test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clipbox -d clipbox_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  clipbox_pgdata:
